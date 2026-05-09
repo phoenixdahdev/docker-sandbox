@@ -1,0 +1,11 @@
+.env
+logs/
+envs/
+nginx/conf.d/*.conf
+!nginx/conf.d/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.pid
+.DS_Store

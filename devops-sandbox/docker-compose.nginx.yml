@@ -1,0 +1,23 @@
+# Just the nginx front door. Per-env containers are created/destroyed by
+# platform/create_env.sh and platform/destroy_env.sh — they join the same
+# `sandbox-ingress` network defined here so nginx can reach them by name.
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ${NGINX_CONTAINER:-sandbox-nginx}
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    networks:
+      - ingress
+    labels:
+      sandbox.role: "nginx"
+
+networks:
+  ingress:
+    name: ${INGRESS_NETWORK:-sandbox-ingress}
+    driver: bridge
